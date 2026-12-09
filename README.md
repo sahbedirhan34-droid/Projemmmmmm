@@ -12,3 +12,8 @@ testlerden geçerse GitHub Actions tarafından otomatik olarak Supabase'e yükle
 
 Gizli değerler Supabase'de durur (repoda şifre yoktur): `OPENAI_API_KEY`, `HATTI_ANAHTARI`, `PIXABAY_API_KEY`.
 GitHub'da sadece `SUPABASE_ACCESS_TOKEN` (fonksiyon yükleme izni) vardır.
+
+## Uygulama (Expo Snack)
+
+`uygulama/App.js` uygulamanın kodudur. Snack bu dosyayı doğrudan GitHub'dan okur; dosya güncellenince
+aynı Snack bağlantısı yeni sürümü açar (GitHub önbelleği yüzünden birkaç dakika sürebilir).
