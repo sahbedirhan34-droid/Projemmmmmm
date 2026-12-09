@@ -41,5 +41,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Anahtari kontrol et (anahtarin kendisi yazdirilmaz)
+        run: |
+          T="$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')"
+          echo "::add-mask::$T"
+          echo "uzunluk: ${#T} (bosluk/satir sonu temizlendi: $([ "$T" = "$SUPABASE_ACCESS_TOKEN" ] && echo hayir || echo evet))"
+          case "$T" in sbp_v0_*) echo "bicim: sbp_v0_";; sbp_oauth_*) echo "bicim: sbp_oauth_";; sbp_*) echo "bicim: sbp_";; "") echo "bicim: BOS";; *) echo "bicim: sbp_ ile BASLAMIYOR";; esac
+          if [[ "$T" =~ ^sbp_(oauth_|v0_)?[a-f0-9]{40}$ ]]; then echo "gecerli: evet"; else echo "gecerli: HAYIR"; fi
+          echo "SUPABASE_ACCESS_TOKEN=$T" >> "$GITHUB_ENV"
       - name: Fonksiyonlari yukle
         run: npx --yes supabase@3.5.0 functions deploy haber-hatti piyasa --remote=$PROJE --use-api --no-verify-jwt --yes
