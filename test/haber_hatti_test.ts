@@ -143,7 +143,7 @@ class Dunya {
     }
 
     // OpenAI
-    if (url === "https://api.openai.com/v1/models") return json({ data: [{ id: "gpt-4o-mini" }, { id: "gpt-image-1" }, { id: "dall-e-3" }] });
+    if (url === "https://api.openai.com/v1/models") return json({ data: [{ id: "gpt-4o-mini" }, { id: "gpt-image-2" }, { id: "dall-e-3" }] });
     if (url === "https://api.openai.com/v1/chat/completions") {
       if (this.s.gecikme) await new Promise((r) => setTimeout(r, this.s.gecikme));
       const istek = JSON.parse(govde);
@@ -186,8 +186,8 @@ class Dunya {
       const istek = JSON.parse(govde);
       this.say(`ai gorsel ${istek.model}`);
       if (this.s.aiGorsel === "dogrulama") {
-        if (istek.model === "gpt-image-1-mini") return json({ error: { message: "The model 'gpt-image-1-mini' does not exist." } }, 400);
-        return json({ error: { message: "Your organization must be verified to use the model `gpt-image-1`." } }, 403);
+        if (istek.model === "gpt-image-2.5-flare") return json({ error: { message: "The model 'gpt-image-2.5-flare' does not exist." } }, 400);
+        return json({ error: { message: "Your organization must be verified to use the model `gpt-image-2`." } }, 403);
       }
       if (istek.output_format) return json({ error: { message: "Unknown parameter: 'output_format'." } }, 400); // sade isteğe düşmeli
       return json({ data: [{ b64_json: b64(JPEG) }] });
@@ -278,7 +278,7 @@ Deno.test("AI görsel kapalıyken (doğrulama yok): gerçek fotoğraf kullanıl�
   dogru(j.yayinda >= 5, "en az 5 haber yayında", j);
   dogru(j.fotolu === j.yayinda + j.beklemede, "her habere gerçek fotoğraf konmalı", j);
   dogru(j.gercek_foto === j.fotolu && j.ai_gorsel === 0, "hepsi gerçek foto", j);
-  dogru(!d.sayac["ai gorsel gpt-image-1-mini"] && !d.sayac["ai gorsel gpt-image-1"], "puan 8 iken AI görsel hiç denenmemeli", d.sayac);
+  dogru(!d.sayac["ai gorsel gpt-image-2.5-flare"] && !d.sayac["ai gorsel gpt-image-2"], "puan 8 iken AI görsel hiç denenmemeli", d.sayac);
   dogru(!d.sayac["pixabay get"], "önce CDN denenmeli, pixabay.com/get'e gerek kalmamalı", d.sayac);
   dogru(j.cok_kaynakli === 1, "zam haberi çok kaynaklı olmalı", j);
   const zam = d.haberler.find((h) => h.ajans === "akce" && h.kaynaklar_listesi.length > 1);
@@ -298,7 +298,7 @@ Deno.test("fotoğraf puanı düşük + AI görsel kapalı: AI 2 modelde birer ke
   const d = kur({ aiGorsel: "dogrulama", fotoPuan: 6 });
   const m = await modulYukle();
   const { j } = await calistir(m, `anahtar=${ANAHTAR}`);
-  dogru(d.sayac["ai gorsel gpt-image-1-mini"] === 1 && d.sayac["ai gorsel gpt-image-1"] === 1, "her model en fazla 1 kez denenmeli (devre kesici)", d.sayac);
+  dogru(d.sayac["ai gorsel gpt-image-2.5-flare"] === 1 && d.sayac["ai gorsel gpt-image-2"] === 1, "her model en fazla 1 kez denenmeli (devre kesici)", d.sayac);
   dogru(j.gorsel_ai_durumu.startsWith("kapalı") && j.gorsel_ai_durumu.includes("verified"), "AI görsel neden kapalı görünmeli", j.gorsel_ai_durumu);
   dogru(j.fotolu === j.yayinda + j.beklemede && j.gercek_foto === j.fotolu, "yedek gerçek foto kullanılmalı", j);
   dogru(j.hatalar.filter((x: string) => x.includes("AI görsel üretilemedi")).length === 1, "AI hatası tek satır olmalı", j.hatalar);
@@ -309,7 +309,7 @@ Deno.test("AI görsel çalışıyor + foto puanı düşük: AI görsel üretilir
   const m = await modulYukle();
   const { j } = await calistir(m, `anahtar=${ANAHTAR}`);
   dogru(j.ai_gorsel === j.fotolu && j.fotolu > 0, "AI görseller kullanılmalı", j);
-  dogru(j.gorsel_ai_durumu === "çalışıyor (gpt-image-1-mini)", "ilk model çalışmalı", j.gorsel_ai_durumu);
+  dogru(j.gorsel_ai_durumu === "çalışıyor (gpt-image-2.5-flare)", "ilk model çalışmalı", j.gorsel_ai_durumu);
   dogru([...d.depo.keys()].every((k) => k.endsWith("-ai.jpg")), "AI görselleri jpg olarak kaydedilmeli", [...d.depo.keys()]);
   const h = d.haberler[0];
   dogru(h.gorsel_kredi === null && h.ai_notu.includes("AI görsel"), "AI görselde görünür kredi olmamalı", h);
@@ -409,7 +409,7 @@ Deno.test("teşhis: hesaptaki görsel modellerini ve hataları gösterir", async
   kur({ aiGorsel: "dogrulama", fotoPuan: 8 });
   const m = await modulYukle();
   const { j } = await calistir(m, `anahtar=${ANAHTAR}&teshis=gorsel`);
-  dogru(Array.isArray(j.hesaptaki_gorsel_modelleri) && j.hesaptaki_gorsel_modelleri.includes("gpt-image-1"), "model listesi", j);
+  dogru(Array.isArray(j.hesaptaki_gorsel_modelleri) && j.hesaptaki_gorsel_modelleri.includes("gpt-image-2"), "model listesi", j);
   dogru(j.denenen.length === 2 && j.denenen[1].sonuc.includes("verified"), "her modelin hatası görünmeli", j);
 });
 

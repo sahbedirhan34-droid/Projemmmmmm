@@ -12,7 +12,7 @@
 // İsteğe bağlı ayarlar (Secrets'a eklenirse kod değişmeden davranış değişir):
 //   OPENAI_MODEL      haber yazımı modeli          (varsayılan gpt-4o-mini)
 //   FOTO_MODEL        fotoğraf seçimi modeli       (varsayılan gpt-4o; görsel başına gpt-4o-mini'den ucuz)
-//   GORSEL_MODELLERI  AI görsel modelleri, virgülle, sırayla denenir (varsayılan gpt-image-1-mini,gpt-image-1)
+//   GORSEL_MODELLERI  AI görsel modelleri, virgülle, sırayla denenir (varsayılan gpt-image-2.5-flare,gpt-image-2; düşük kalite ≈ 1 sent)
 //   AB_ORAN           0-1: haberlerin ne kadarı önce gerçek fotoğrafla başlasın (varsayılan 1 = hepsi)
 // SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY Supabase tarafından otomatik verilir.
 //
@@ -24,7 +24,7 @@
 //   ...&teshis=gorsel     AI görsel modellerini dener, hangisinin neden çalışmadığını gösterir
 // Zamanlayıcı (pg_cron) şifre yerine veritabanındaki "cron_anahtari" ile çağırır (bkz. supabase/sql/kurulum.sql).
 
-const SURUM = "2026-12-09.2";
+const SURUM = "2026-12-09.3";
 
 // ---------- Ayarlar ----------
 function ortam(ad: string, yedek = ""): string {
@@ -40,7 +40,7 @@ function sayiAyar(ad: string, yedek: number, min: number, max: number): number {
 
 const MODEL = ortam("OPENAI_MODEL", "gpt-4o-mini");
 const FOTO_MODEL = ortam("FOTO_MODEL", "gpt-4o");
-const GORSEL_MODELLERI = ortam("GORSEL_MODELLERI", "gpt-image-1-mini,gpt-image-1")
+const GORSEL_MODELLERI = ortam("GORSEL_MODELLERI", "gpt-image-2.5-flare,gpt-image-2")
   .split(",").map((s) => s.trim()).filter(Boolean);
 const AB_ORAN = sayiAyar("AB_ORAN", 1, 0, 1);
 const FOTO_MIN_PUAN = 7;          // gerçek fotoğrafın puanı bunun altındaysa AI görsel üretilir
