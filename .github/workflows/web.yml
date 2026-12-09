@@ -1,0 +1,37 @@
+# Dispatch web (uygulamanın içinde açılan tasarım): web/ klasöründe değişiklik olunca GitHub Pages'e yayınlar
+name: Web sayfasini yayinla
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.dagit.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sayfayi derle
+        run: python3 web/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/_site
+      - id: dagit
+        uses: actions/deploy-pages@v4
