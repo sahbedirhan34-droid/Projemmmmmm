@@ -1,0 +1,45 @@
+# Supabase'e otomatik yükleme: supabase/ klasöründe bir değişiklik main'e gelince
+# önce testleri çalıştırır, testler geçerse fonksiyonları Supabase'e yükler.
+name: Supabase'e yukle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - "test/**"
+      - ".github/workflows/supabase.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-yukle
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Tip kontrolu
+        run: deno check supabase/functions/haber-hatti/index.ts supabase/functions/piyasa/index.ts
+      - name: Testler
+        run: deno test -A --no-check test/
+
+  yukle:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJE: iieombudzolvcqdwevur
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fonksiyonlari yukle
+        run: npx --yes supabase@3.5.0 functions deploy haber-hatti piyasa --remote=$PROJE --use-api --no-verify-jwt --yes

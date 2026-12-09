@@ -1,0 +1,8 @@
+# Supabase CLI ayarları: sadece Edge Function yüklemek için kullanılır (GitHub Actions)
+project_id = "dispatch"
+
+[functions.haber-hatti]
+verify_jwt = false
+
+[functions.piyasa]
+verify_jwt = false
