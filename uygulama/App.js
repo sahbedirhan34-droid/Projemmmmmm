@@ -156,7 +156,7 @@ function Baslik({ muhur }) {
   return (
     <View style={s.bas}>
       <View style={s.logo}><Text style={s.logoT}>d.</Text></View>
-      <Text style={s.wm}>dispatch.</Text>
+      <View pointerEvents="none" style={s.wmK}><Text style={s.wm}>dispatch.</Text></View>
       <View style={s.mhr}><Muhur /><Text style={s.mhrN}>{muhur}</Text></View>
     </View>
   );
@@ -332,7 +332,8 @@ const s = StyleSheet.create({
   bas: { height: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, borderBottomWidth: 1, borderColor: C.l, backgroundColor: '#fff' },
   logo: { width: 32, height: 32, borderRadius: 16, backgroundColor: C.k, alignItems: 'center', justifyContent: 'center' },
   logoT: { color: '#fff', fontSize: 15, fontWeight: '900', fontFamily: 'Bitter_800ExtraBold' },
-  wm: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontSize: 22, fontFamily: 'Bitter_800ExtraBold', color: C.k, zIndex: -1 },
+  wmK: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  wm: { fontSize: 22, fontFamily: 'Bitter_800ExtraBold', color: C.k },
   mhr: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.l2, borderRadius: 18, paddingVertical: 5, paddingLeft: 5, paddingRight: 11 },
   mhrN: { fontWeight: '800', fontSize: 14, color: C.k },
   hero: { margin: 14, marginBottom: 0, height: 150, borderRadius: 20, backgroundColor: C.k, padding: 18, justifyContent: 'flex-end' },
