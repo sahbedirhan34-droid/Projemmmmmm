@@ -21,7 +21,7 @@
       "supportsTablet": false
     },
     "plugins": [
-      ["expo-splash-screen", { "backgroundColor": "#000000", "image": "./assets/splash-icon.png", "imageWidth": 220 }]
+      ["expo-splash-screen", { "backgroundColor": "#000000", "image": "./assets/splash-icon.png", "imageWidth": 160 }]
     ]
   }
 }
