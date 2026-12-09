@@ -1,0 +1,56 @@
+# Android APK: uygulama/ değişince (veya elle) APK derler ve sabit indirme linkine koyar:
+# https://github.com/sahbedirhan34-droid/Projemmmmmm/releases/download/son/dispatch.apk
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "uygulama/**"
+      - ".github/workflows/apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: uygulama
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Paketleri kur
+        run: npm ci --no-audit --no-fund
+      - name: Android projesini olustur
+        run: CI=1 npx expo prebuild --platform android --no-install
+      - name: Ayarlar (sadece arm64, surum numarasi)
+        run: |
+          sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=arm64-v8a/' android/gradle.properties
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          grep -n "reactNativeArchitectures" android/gradle.properties
+          grep -n "versionCode" android/app/build.gradle
+      - name: APK derle
+        working-directory: uygulama/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Indirme linkine koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk dispatch.apk
+          ls -la dispatch.apk
+          gh release view son >/dev/null 2>&1 || gh release create son --title "Dispatch (son sürüm)" --notes "Telefona kurmak için dispatch.apk dosyasını indir. Her derlemede güncellenir." --latest
+          gh release upload son dispatch.apk --clobber
