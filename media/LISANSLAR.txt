@@ -1,0 +1,4 @@
+Dispatch harita verileri
+
+media/iller.json: il sınırları "turkey-map-react" paketinden (MIT Lisansı, Copyright (c) 2020 Erdi Gökçe).
+supabase/functions/_shared/iller.ts: il merkezi koordinatları "memleketim-tr-cities" paketinden (MIT Lisansı).
